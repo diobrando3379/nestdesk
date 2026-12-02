@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [3.2.1] - 2026-12-02
+
+### Removed
+- **自动排列图标 in the desktop right-click menu.** It switched on Windows' own "Auto arrange icons", which lays out boxed icons too, so the desktop showed holes where boxed icons sat, and filling those gaps stopped working while it was on.
+
+### Changed
+- If Windows' "Auto arrange icons" is on (for example, switched on before installing NestDesk, or with the removed menu item), NestDesk now turns it off when it reads the desktop icon positions.
+
 ## [3.2.0] - 2026-11-26
 
 ### Added
@@ -85,6 +93,7 @@ First public release.
 - A single long-lived COM worker thread replaces per-request threads (fixes slow kernel-handle growth).
 - 1-hour steady-state runs show flat private memory, handles and GDI objects.
 
+[3.2.1]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.1
 [3.2.0]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.0
 [3.1.1]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.1.1
 [3.1.0]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.1.0
