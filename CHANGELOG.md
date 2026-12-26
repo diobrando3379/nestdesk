@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [3.2.3] - 2026-12-26
+
+### Fixed
+- **Frosted glass no longer turns boxes into solid opaque gray rectangles.** Reduced the frosted-glass Gaussian blur radius so underlying wallpaper contours remain recognizable instead of blurring into a flat solid fill, and scaled the frosted backdrop's opacity with each box's configured opacity (`20%`–`80%`) instead of drawing it at `100%` alpha. At the default `27%` box opacity, frosted boxes stay translucent (~50% composite alpha) so the desktop wallpaper shines through cleanly.
+
 ## [3.2.2] - 2026-12-26
 
 ### Fixed
@@ -99,6 +104,7 @@ First public release.
 - A single long-lived COM worker thread replaces per-request threads (fixes slow kernel-handle growth).
 - 1-hour steady-state runs show flat private memory, handles and GDI objects.
 
+[3.2.3]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.3
 [3.2.2]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.2
 [3.2.1]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.1
 [3.2.0]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.0
