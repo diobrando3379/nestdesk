@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/).
 
+## [3.2.2] - 2026-12-26
+
+### Fixed
+- **Desktop grid gaps, fractional-DPI column alignment and missing items.** With Windows' "Auto arrange icons" turned off, deleting or uninstalling a shortcut could leave a permanent empty slot in the packed desktop columns; gap filling now closes holes inside the packed top-left grid even when no boxed icons sit ahead of them (while still leaving separate icon groups you placed elsewhere untouched) and separates icons that land on the same cell so one cannot hide behind another. Fixed fractional-DPI grid rounding (such as 175% scaling) that could exclude the leftmost column (`Column 0`) from available slots, preserved special desktop namespace items reported by `IFolderView`, made box item ownership and renames case-insensitive across path casing differences, and eliminated startup and resize position-sync races.
+- **Boxes occasionally losing translucency and turning solid opaque.** Live-wallpaper detection now covers renderers attached directly under `Progman` or temporarily hidden/paused by apps such as Wallpaper Engine, preventing frosted-glass mode from painting an opaque backdrop over a live wallpaper. Fixed fractional-DPI monitor-edge clamping for docked boxes, in-place wallpaper file updates and transient decode locks (falling back to translucency instead of caching a solid dark backdrop), partial dirty-rect repaints when switching between frosted glass and translucency, and Direct2D device-reset (`D2DERR_RECREATE_TARGET`) recovery.
+
 ## [3.2.1] - 2026-12-02
 
 ### Removed
@@ -93,6 +99,7 @@ First public release.
 - A single long-lived COM worker thread replaces per-request threads (fixes slow kernel-handle growth).
 - 1-hour steady-state runs show flat private memory, handles and GDI objects.
 
+[3.2.2]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.2
 [3.2.1]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.1
 [3.2.0]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.2.0
 [3.1.1]: https://github.com/diobrando3379/nestdesk/releases/tag/v3.1.1
